@@ -65,7 +65,9 @@
 }
 
 .navbar .logo .logoImg {
+    display: block;
     height: 50px;
+    width: auto;
 }
 
 .navbar .links {
@@ -108,4 +110,117 @@
     .navbar .navSection::before {
         display: none;
     }
+}
+/* Current page */
+.navbar .links a.active {
+    color: var(--accent-light);
+}
+
+/* ---------- Mobile menu (hidden on desktop) ---------- */
+.menuButton,
+.mobileMenu {
+    display: none;
+}
+
+.menuButton {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border-radius: 8px;
+}
+
+.menuButton span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.menuButtonOpen span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menuButtonOpen span:nth-child(2) {
+    opacity: 0;
+}
+
+.menuButtonOpen span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 860px) {
+    .navbar {
+        padding: 8px 20px;
+        align-items: center;
+    }
+
+    .navbar .navSection {
+        display: none;
+    }
+
+    .navbar .logo {
+        margin: 0;
+    }
+
+    .menuButton {
+        display: flex;
+        color: inherit;
+    }
+
+    .mobileMenu.mobileMenuOpen {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: calc(100vh - 100%);
+        height: calc(100dvh - 100%);
+        overflow-y: auto;
+        padding: 12px 24px 32px;
+        background: rgba(84, 110, 70, 0.98);
+        animation: menuIn 0.22s ease-out;
+    }
+
+    .mobileMenu a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.25rem;
+        font-weight: 500;
+        padding: 14px 4px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobileMenu a.active {
+        color: var(--accent-light);
+    }
+
+    .mobileMenu hr {
+        border: none;
+        height: 12px;
+    }
+}
+
+@keyframes menuIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Above the floating cart button (z-index 2000) while the mobile menu is open */
+.navbar.menuIsOpen {
+    z-index: 2100;
 }

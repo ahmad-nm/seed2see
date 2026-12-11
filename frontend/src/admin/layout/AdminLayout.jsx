@@ -8,6 +8,8 @@ import productsIcon from "../../assets/icons/products.png";
 import usersIcon from "../../assets/icons/users.png";
 import homeIcon from "../../assets/icons/home.png";
 import messagesIcon from "../../assets/icons/messages.png"; //#F79E41
+import blogIcon from "../../assets/icons/blog.svg";
+import newsletterIcon from "../../assets/icons/newsletter.svg";
 
 export default function AdminLayout() {
     const [collapsed, setCollapsed] = useState(false);
@@ -46,6 +48,16 @@ export default function AdminLayout() {
                     <Link to="/admin/products" className={styles.adminSideBarLink}>
                         <img src={productsIcon} alt="Products" className={styles.icon} />
                         {collapsed ? null : "Products"}
+                    </Link>
+
+                    <Link to="/admin/blog" className={styles.adminSideBarLink}>
+                        <img src={blogIcon} alt="Blog" className={styles.icon} />
+                        {collapsed ? null : "Blog"}
+                    </Link>
+
+                    <Link to="/admin/subscribers" className={styles.adminSideBarLink}>
+                        <img src={newsletterIcon} alt="Newsletter" className={styles.icon} />
+                        {collapsed ? null : "Newsletter"}
                     </Link>
 
                     <Link to="/admin/users" className={styles.adminSideBarLink}>

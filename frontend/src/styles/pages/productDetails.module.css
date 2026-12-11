@@ -1,9 +1,30 @@
 .productDetailsCardContainer {
-  padding: 40px;
+  padding: 32px 40px 40px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
   background: var(--bg);
-  min-height: 100vh;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.breadcrumbs {
+  align-self: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: #888;
+}
+
+.breadcrumbs a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
 }
 
 .card {
@@ -102,8 +123,139 @@
   transition: 0.2s ease;
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
   background: var(--secondary);
+}
+
+.button:disabled {
+  background: #b5b5b5;
+  cursor: not-allowed;
+}
+
+.stockOk { color: var(--success); font-weight: 600; }
+.stockLow { color: var(--accent); font-weight: 600; }
+.stockOut { color: #777; font-weight: 600; }
+
+.carbonHint {
+  color: #999;
+  font-weight: 400;
+}
+
+.moreLink {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.moreLink:hover {
+  text-decoration: underline;
+}
+
+.related {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 20px 60px;
+  text-align: center;
+}
+
+.relatedTitle {
+  font-size: 2rem;
+  color: var(--text-h);
+  margin-bottom: 8px;
+}
+
+/* Loading skeleton */
+.loadingHero {
+  height: 600px;
+  background: #4a6340;
+}
+
+.loadingCard {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 40px;
+  display: flex;
+  gap: 40px;
+}
+
+.loadingImage {
+  flex: 1;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #eef2ea 25%, #e2e9dc 50%, #eef2ea 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+}
+
+.loadingLines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.loadingLines div {
+  height: 20px;
+  border-radius: 8px;
+  background: #eef2ea;
+}
+
+.loadingLines div:first-child {
+  height: 34px;
+  width: 70%;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.missing {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 140px 24px 60px;
+  text-align: center;
+  background: linear-gradient(160deg, #5c7a4c 0%, #3f5434 100%);
+  color: white;
+}
+
+.missingButton {
+  margin-top: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: white;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .productDetailsCardContainer {
+    padding: 24px 16px;
+  }
+
+  .card {
+    flex-direction: column;
+    gap: 24px;
+    padding: 18px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .loadingCard {
+    flex-direction: column;
+    padding: 0 16px;
+  }
+
+  .relatedTitle {
+    font-size: 1.6rem;
+  }
 }
 
 .loader,

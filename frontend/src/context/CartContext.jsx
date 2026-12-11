@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 const CartContext = createContext();
 
@@ -15,19 +16,29 @@ export function CartProvider({ children }) {
     }, [cart]);
 
     const addToCart = (product) => {
-        setCart((prev) => {
-            const existing = prev.find((i) => i.id === product.id);
+        const existing = cart.find((i) => i.id === product.id);
+        const inCart = existing?.qty ?? 0;
 
-            if (existing) {
-                return prev.map((i) =>
-                    i.id === product.id && i.stock > i.qty
-                        ? { ...i, qty: i.qty + 1 }
-                        : i
-                );
-            }
+        if (product.stock <= 0) {
+            toast.info(`${product.name} is out of stock.`, { toastId: `stock-${product.id}` });
+            return;
+        }
 
-            return [...prev, { ...product, qty: 1 }];
-        });
+        if (inCart >= product.stock) {
+            toast.info(`Only ${product.stock} ${product.name} in stock: they're all in your cart.`, { toastId: `stock-${product.id}` });
+            return;
+        }
+
+        setCart((prev) =>
+            existing
+                ? prev.map((i) => (i.id === product.id ? { ...i, qty: i.qty + 1, stock: product.stock } : i))
+                : [...prev, { ...product, qty: 1 }]
+        );
+
+        toast.success(
+            existing ? `${product.name} (${inCart + 1} in cart)` : `${product.name} added to cart`,
+            { autoClose: 1800, toastId: `added-${product.id}-${inCart + 1}`, onClick: () => setIsOpen(true) }
+        );
     };
 
     const removeFromCart = (id) => {

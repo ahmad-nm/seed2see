@@ -25,6 +25,9 @@ const VerifyEmail = lazy(() => import("./pages/Auth/VerifyEmail"));
 const ForgotPassword = lazy(() => import("./pages/Auth/ForgotPassword/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/Auth/ForgotPassword/ResetPassword"));
 const Checkout = lazy(() => import("./pages/Checkout/Checkout"));
+const Blog = lazy(() => import("./pages/Blog/Blog"));
+const BlogPost = lazy(() => import("./pages/Blog/BlogPost"));
+const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
 
 const AdminLayout = lazy(() => import("./admin/layout/AdminLayout"));
 const AdminLogin = lazy(() => import("./admin/pages/Login/AdminLogin"));
@@ -38,6 +41,9 @@ const CreateProduct = lazy(() => import("./admin/pages/Products/CreateProduct"))
 const EditProduct = lazy(() => import("./admin/pages/Products/EditProduct"));
 const UserManagement = lazy(() => import("./admin/pages/Users/UserManagement"));
 const ContactMessages = lazy(() => import("./admin/pages/ContactMessages/ContactMessages"));
+const AdminPosts = lazy(() => import("./admin/pages/Blog/Posts"));
+const PostForm = lazy(() => import("./admin/pages/Blog/PostForm"));
+const Subscribers = lazy(() => import("./admin/pages/Subscribers/Subscribers"));
 
 function App() {
     return (
@@ -61,6 +67,9 @@ function App() {
                         <Route path="/products/:productSlug" element={<ProductDetails />} />
                         <Route path="/about" element={<About />} />
                         <Route path="/contact" element={<Contact />} />
+                        <Route path="/blog" element={<Blog />} />
+                        <Route path="/blog/:postSlug" element={<BlogPost />} />
+                        <Route path="*" element={<NotFound />} />
                     </Route>
 
                     <Route
@@ -119,6 +128,12 @@ function App() {
                         <Route path="messages" element={<ContactMessages />} />
 
                         <Route path="activities" element={<ActivitiesPage />} />
+
+                        <Route path="blog" element={<AdminPosts />} />
+                        <Route path="blog/create" element={<PostForm />} />
+                        <Route path="blog/edit/:id" element={<PostForm key="edit" />} />
+
+                        <Route path="subscribers" element={<Subscribers />} />
                     </Route>
                 </Routes>
             </Suspense>

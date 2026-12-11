@@ -62,13 +62,34 @@ export default function HomeHero() {
         return () => clearInterval(interval);
     }, []);
 
+    // Only the first slide's image is requested up front; the others are attached
+    // once the page has finished loading, so they never compete with it.
+    const [restReady, setRestReady] = useState(() => document.readyState === 'complete');
+
+    useEffect(() => {
+        if (restReady) return undefined;
+        const onLoad = () => setRestReady(true);
+        window.addEventListener('load', onLoad, { once: true });
+        return () => window.removeEventListener('load', onLoad);
+    }, [restReady]);
+
     const slide = SLIDES[currentSlide];
 
     return (
-        <section className={styles.hero} style={{ backgroundImage: `url(${imageOf(slide)})` }}>
+        <section className={styles.hero} aria-roledescription="carousel">
+            {/* One layer per slide; the active one fades in over the others */}
+            {SLIDES.map((item, index) => (
+                <div
+                    key={item.title}
+                    className={`${styles.slide} ${index === currentSlide ? styles.slideActive : ''}`}
+                    style={index === 0 || restReady ? { backgroundImage: `url(${imageOf(item)})` } : undefined}
+                    aria-hidden="true"
+                />
+            ))}
+
             <div className={styles.heroOverlay} />
 
-            <div className={styles.heroContent}>
+            <div className={styles.heroContent} key={currentSlide}>
                 <h1>{slide.title}</h1>
                 <p>{slide.description}</p>
 

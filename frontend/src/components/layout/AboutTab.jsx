@@ -69,6 +69,9 @@ export default function AboutTab() {
                         <h4 className={styles.sectionTitle}>Help & Support</h4>
                         <ul className={styles.linkList}>
                             <li>
+                                <Link to="/blog">Growing Guides</Link>
+                            </li>
+                            <li>
                                 <Link to="/contact">Customer Support</Link>
                             </li>
                             <li>

@@ -2,6 +2,7 @@
 
 use Illuminate\Foundation\Inspiring;
 use App\Models\Category;
+use App\Models\Post;
 use App\Models\Product;
 use App\Services\ImageService;
 use Illuminate\Support\Facades\Artisan;
@@ -11,7 +12,7 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 /*
- * Build WebP variants for every product and category image that is already stored.
+ * Build WebP variants for every product, category and blog cover image that is already stored.
  * Safe to run repeatedly: existing variants are skipped unless --force is given.
  *
  *   php artisan images:optimize
@@ -25,7 +26,8 @@ Artisan::command('images:optimize {--force : Regenerate variants that already ex
     }
 
     $paths = Product::whereNotNull('image')->pluck('image')
-        ->merge(Category::whereNotNull('image')->pluck('image'))
+        ->merge(Category::whereNotNull('image')->pluck('image'))
+        ->merge(Post::whereNotNull('image')->pluck('image'))
         ->unique()
         ->values();
 
@@ -42,4 +44,4 @@ Artisan::command('images:optimize {--force : Regenerate variants that already ex
     $this->info("Processed {$paths->count()} images, wrote {$written} WebP variants.");
 
     return 0;
-})->purpose('Generate responsive WebP variants for stored product and category images');
+})->purpose('Generate responsive WebP variants for stored product, category and blog images');

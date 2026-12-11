@@ -2,144 +2,91 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
-use App\Models\Product;
-use App\Models\Category;
 
+/**
+ * Demo catalogue, each product in its proper category.
+ *
+ * Meant for local / staging databases (DatabaseSeeder skips it in production).
+ * Only creates products whose slug doesn't exist yet, so real products are never
+ * overwritten. Images are left empty; add them from the admin panel.
+ *
+ * A few products have low or zero stock on purpose so the "Only N left" and
+ * "Out of stock" states can be seen.
+ */
 class ProductSeeder extends Seeder
 {
+    /** category slug => [name, description, price, stock, carbon score] */
+    private const PRODUCTS = [
+        'seeds' => [
+            ['Organic Rose Seeds', 'Old-fashioned, fragrant garden roses grown from seed. Needs a few weeks of cold before sowing.', 5.99, 120, 2.1],
+            ['Lavender Seed Pack', 'English lavender for borders, pots and pollinators. Sow on the surface. It needs light to germinate.', 4.50, 200, 1.8],
+            ['Sunflower Seeds Premium', 'Tall, single-headed sunflowers that reach 2 m. Easy for beginners and children.', 3.99, 150, 2.5],
+            ['Basil Herb Seeds', 'Sweet Genovese basil for pesto, salads and sauces. Loves a warm, sunny windowsill.', 2.99, 300, 1.2],
+            ['Mint Seed Kit', 'Spearmint for teas and cooking, with growing instructions. Best kept in its own pot.', 3.20, 4, 1.0],
+            ['Cherry Tomato Seeds', 'Sweet, prolific cherry tomatoes that do well in containers and small gardens.', 6.50, 140, 2.7],
+            ['Cucumber Seeds', 'Crisp, fast-growing cucumbers. Give them a trellis and plenty of water.', 3.80, 160, 2.2],
+            ['Carrot Seed Pack', 'Sweet orange carrots for loose, stone-free soil. Sow thinly from spring to autumn.', 2.50, 220, 1.4],
+            ['Aloe Vera Seeds', 'Grow your own soothing aloe. Slow but rewarding. Use a gritty cactus mix.', 5.20, 0, 1.9],
+            ['Spinach Seeds', 'Tender, nutrient-rich leaves for the cool months. Harvest leaf by leaf.', 2.80, 250, 1.1],
+            ['Cactus Mix Seeds', 'An assortment of desert cacti for bright windowsills. A fun, long-term project.', 7.99, 80, 1.6],
+            ['Wildflower Mix', 'A colourful meadow blend that feeds bees and butterflies. Scatter on bare soil.', 4.99, 170, 2.0],
+            ['Strawberry Seeds', 'Alpine strawberries: small, intensely sweet fruit from early summer.', 6.20, 3, 2.4],
+        ],
+        'flowers-water' => [
+            ['Pure Rose Water', 'Steam-distilled from Damask rose petals. Use as a facial toner or in desserts.', 7.50, 60, 1.5],
+            ['Orange Blossom Water', 'Delicately scented distilled orange blossom for pastries, drinks and skincare.', 6.90, 45, 1.4],
+            ['Lavender Floral Water', 'Calming lavender hydrosol for skin, linen and a restful night.', 7.20, 2, 1.3],
+        ],
+        'soaps' => [
+            ['Olive Oil Soap', 'Traditional cold-process soap made with olive oil. Mild enough for the whole family.', 4.50, 90, 0.9],
+            ['Lavender & Oat Soap', 'Handmade soap with lavender oil and fine oats for gentle exfoliation.', 5.20, 70, 1.0],
+            ['Rose Clay Soap', 'Pink clay and rose geranium for a soft, creamy lather.', 5.50, 0, 1.1],
+        ],
+        'silk-cocoons' => [
+            ['Natural Silk Cocoons (10 pcs)', 'Whole silk cocoons for exfoliating and brightening the skin. Soak in warm water and massage gently.', 8.90, 50, 0.8],
+            ['Silk Cocoon Facial Kit', 'Ten silk cocoons, a cotton pouch and a step-by-step care card. A thoughtful gift.', 14.50, 25, 1.0],
+        ],
+    ];
+
     public function run(): void
     {
-        $categories = Category::all();
+        $categories = Category::whereIn('slug', array_keys(self::PRODUCTS))->pluck('id', 'slug');
 
         if ($categories->isEmpty()) {
-            $this->command->warn("No categories found. Seed categories first.");
+            $this->command?->warn('No categories found. Run CategorySeeder first.');
             return;
         }
 
-        $products = [
-            [
-                'name' => 'Organic Rose Seeds',
-                'description' => 'High quality organic rose seeds for home gardening.',
-                'price' => 5.99,
-                'stock' => 120,
-                'carbon_score' => 2.1,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Lavender Seed Pack',
-                'description' => 'Calming lavender seeds for aromatic gardens.',
-                'price' => 4.50,
-                'stock' => 200,
-                'carbon_score' => 1.8,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Sunflower Seeds Premium',
-                'description' => 'Fast-growing sunflower seeds.',
-                'price' => 3.99,
-                'stock' => 150,
-                'carbon_score' => 2.5,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Basil Herb Seeds',
-                'description' => 'Fresh basil seeds for kitchen gardening.',
-                'price' => 2.99,
-                'stock' => 300,
-                'carbon_score' => 1.2,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Mint Seed Kit',
-                'description' => 'Easy-to-grow mint seeds.',
-                'price' => 3.20,
-                'stock' => 180,
-                'carbon_score' => 1.0,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Cherry Tomato Seeds',
-                'description' => 'Sweet cherry tomatoes for small gardens.',
-                'price' => 6.50,
-                'stock' => 140,
-                'carbon_score' => 2.7,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Cucumber Seeds',
-                'description' => 'Fast-growing cucumber plants.',
-                'price' => 3.80,
-                'stock' => 160,
-                'carbon_score' => 2.2,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Carrot Seed Pack',
-                'description' => 'Organic carrot seeds.',
-                'price' => 2.50,
-                'stock' => 220,
-                'carbon_score' => 1.4,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Aloe Vera Seeds',
-                'description' => 'Medicinal aloe vera seeds.',
-                'price' => 5.20,
-                'stock' => 90,
-                'carbon_score' => 1.9,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Spinach Seeds',
-                'description' => 'Nutrient-rich spinach seeds.',
-                'price' => 2.80,
-                'stock' => 250,
-                'carbon_score' => 1.1,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Cactus Mix Seeds',
-                'description' => 'Assorted cactus seeds.',
-                'price' => 7.99,
-                'stock' => 80,
-                'carbon_score' => 1.6,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Wildflower Mix',
-                'description' => 'Beautiful wildflower garden mix.',
-                'price' => 4.99,
-                'stock' => 170,
-                'carbon_score' => 2.0,
-                'is_sustainable' => true,
-            ],
-            [
-                'name' => 'Strawberry Seeds',
-                'description' => 'Sweet strawberry growing kit.',
-                'price' => 6.20,
-                'stock' => 110,
-                'carbon_score' => 2.4,
-                'is_sustainable' => true,
-            ],
-        ];
+        $created = 0;
 
-        foreach ($products as $index => $product) {
+        foreach (self::PRODUCTS as $categorySlug => $products) {
+            if (! $categories->has($categorySlug)) {
+                $this->command?->warn("Category '{$categorySlug}' missing; its products were skipped.");
+                continue;
+            }
 
-            $category = $categories[$index % $categories->count()];
-
-            Product::create([
-                'name' => $product['name'],
-                'slug' => Str::slug($product['name']),
-                'description' => $product['description'],
-                'price' => $product['price'],
-                'stock' => $product['stock'],
-                'carbon_score' => $product['carbon_score'],
-                'is_sustainable' => $product['is_sustainable'],
-                'category_id' => $category->id,
-                'image' => null, // or fake path like 'products/sample.jpg'
-            ]);
+            foreach ($products as [$name, $description, $price, $stock, $carbon]) {
+                $product = Product::firstOrCreate(
+                    ['slug' => Str::slug($name)],
+                    [
+                        'name' => $name,
+                        'description' => $description,
+                        'price' => $price,
+                        'stock' => $stock,
+                        'carbon_score' => $carbon,
+                        'is_sustainable' => true,
+                        'category_id' => $categories[$categorySlug],
+                    ]
+                );
+                $created += $product->wasRecentlyCreated ? 1 : 0;
+            }
         }
+
+        $total = collect(self::PRODUCTS)->flatten(1)->count();
+        $this->command?->info("Products: {$created} created, ".($total - $created).' already existed.');
     }
 }

@@ -1,0 +1,78 @@
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 120px 24px 60px;
+    text-align: center;
+    /* Dark background so the white navbar stays readable */
+    background: radial-gradient(circle at 50% 30%, #6f8f5c 0%, #3f5434 75%);
+    color: white;
+}
+
+.sprout {
+    font-size: 4rem;
+    animation: sway 3s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+}
+
+.code {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--accent-light);
+}
+
+.title {
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.text {
+    opacity: 0.85;
+    max-width: 460px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.primary,
+.secondary {
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.primary {
+    background: white;
+    color: var(--primary);
+}
+
+.secondary {
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    color: white;
+}
+
+.primary:hover,
+.secondary:hover {
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sprout {
+        animation: none;
+    }
+}

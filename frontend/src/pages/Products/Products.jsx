@@ -1,77 +1,50 @@
-import { useState, useMemo, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import CategoryCard from "../../components/products/CategoryCard";
-import ProductCard from "../../components/products/ProductCard";
 import SearchBar from "../../components/SearchBar";
 import styles from "../../styles/pages/products.module.css";
 import ProductsGrid from "../../components/products/ProductsGrid";
 import Hero from "../../components/common/Hero";
 import heroProdImg from "../../assets/images/products-hero.webp";
 import { fetchCategories } from "../../services/categoryService";
-import { fetchProducts } from "../../services/productService";
 import Pagination from "../../components/common/Pagination";
 import CategoryFilter from "../../components/CategoryFilterBar";
 import SortFilter from "../../components/SortFilterBar";
+import { SkeletonGrid } from "../../components/common/Skeleton";
+import gridStyles from "../../styles/components/products/productsGrid.module.css";
+import useProductListing from "../../hooks/useProductListing";
 
 export default function Products() {
-    const [products, setProducts] = useState([]);
-    const [searchTerm, setSearchTerm] = useState("");
-    const [filterType, setFilterType] = useState("all");
     const [categories, setCategories] = useState([]);
-    const [category, setCategory] = useState("all");
-    const [sort, setSort] = useState("");
-    const [loading, setLoading] = useState(true);
+    const listRef = useRef(null);
 
-    const [pagination, setPagination] = useState({
-        currentPage: 1,
-        lastPage: 1,
-        total: 0,
-    });
-
-    async function getProducts(page = 1) {
-        try {
-            setLoading(true);
-            const response = await fetchProducts({
-                page,
-                search: searchTerm,
-                category_id: category === "all" ? null : category,
-                sort: sort || null,
-            });
-
-            setProducts(response.data.data);
-
-            setPagination({
-                currentPage: response.data.current_page,
-                lastPage: response.data.last_page,
-                total: response.data.total,
-            });
-
-        } catch (error) {
-            console.error(error);
-        } finally {
-            setLoading(false);
-        }
-    }
+    const { products, meta, loading, error, search, sort, category, page, setFilters } = useProductListing();
 
     useEffect(() => {
-        getProducts(1);
-    }, [searchTerm, category, sort]);
-
-    useEffect(() => {
-        async function getCategories() {
-            try {
-                const response = await fetchCategories();
-                setCategories(response.data);
-            } catch (error) {
-                console.error("Error fetching categories:", error);
-            }
-        }
-
-        getCategories();
+        fetchCategories()
+            .then((response) => setCategories(response.data))
+            .catch((err) => console.error("Error fetching categories:", err));
     }, []);
+
+    // Arriving with a search (e.g. from the planting calendar): jump to the results
+    useEffect(() => {
+        if (search && listRef.current) {
+            listRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+        // Only on first load
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    const goToPage = (p) => {
+        setFilters({ page: p > 1 ? String(p) : "" });
+        listRef.current?.scrollIntoView({ behavior: "smooth" });
+    };
+
+    const hasFilters = Boolean(search || category || sort);
 
     return (
         <div className={styles.productsContainer}>
             <title>Products | Seed2See</title>
+            <meta name="description" content="Shop sustainable seeds, natural soaps, flower waters and silk cocoons from Seed2See." />
 
             <Hero
                 title="Our Products"
@@ -83,45 +56,49 @@ export default function Products() {
                 <h2 className={styles.productsCategoriesTitle}>Product Categories</h2>
 
                 <div className={styles.productsCategoriesGrid}>
-                    {categories.map((category, index) => (
-                        <CategoryCard key={index} category={category} />
+                    {categories.map((item) => (
+                        <CategoryCard key={item.id} category={item} />
                     ))}
                 </div>
             </div>
 
-            <div className={styles.productsListSection}>
+            <div className={styles.productsListSection} ref={listRef} style={{ scrollMarginTop: "80px" }}>
                 <h2 className={styles.productsListTitle}>All Products</h2>
 
                 <div className={styles.searchFilterBar}>
                     <CategoryFilter
-                        value={category}
-                        setValue={setCategory}
-                        options={categories.map(c => ({
-                            value: c.id,
-                            label: c.name
-                        }))}
+                        value={category || "all"}
+                        setValue={(value) => setFilters({ category: value })}
+                        options={categories.map((c) => ({ value: String(c.id), label: c.name }))}
                     />
 
-                    <SortFilter
-                        value={sort}
-                        setValue={setSort}
-                    />
+                    <SortFilter value={sort} setValue={(value) => setFilters({ sort: value })} />
 
-                    <SearchBar onChange={setSearchTerm} />
+                    <SearchBar initialValue={search} onChange={(value) => setFilters({ search: value }, { replace: true })} />
                 </div>
 
+                {!loading && !error && (
+                    <p className={styles.resultCount} aria-live="polite">
+                        {meta.total} product{meta.total === 1 ? "" : "s"}
+                        {search && <> matching “{search}”</>}
+                        {hasFilters && (
+                            <button className={styles.clearFilters} onClick={() => setFilters({ search: "", category: "", sort: "" })}>
+                                Clear filters
+                            </button>
+                        )}
+                    </p>
+                )}
+
                 {loading ? (
-                    <div className={styles.loader}>Loading products...</div>
+                    <SkeletonGrid count={8} className={gridStyles.productsGrid} />
+                ) : error ? (
+                    <p className={styles.loader}>We couldn&apos;t load products. Please try again.</p>
                 ) : (
                     <ProductsGrid products={products} />
                 )}
 
-                {pagination.lastPage > 1 && (
-                    <Pagination
-                        currentPage={pagination.currentPage}
-                        lastPage={pagination.lastPage}
-                        onPageChange={getProducts}
-                    />
+                {meta.lastPage > 1 && (
+                    <Pagination currentPage={page} lastPage={meta.lastPage} onPageChange={goToPage} />
                 )}
             </div>
         </div>

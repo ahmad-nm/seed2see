@@ -1,8 +1,11 @@
 .container {
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 18px;
+    padding: 24px 0;
 
     background-image: url("../../../assets/images/cta-bg.webp");
     background-size: cover;
@@ -19,9 +22,26 @@
     backdrop-filter: blur(6px);
 }
 
-.card {
+.backHome {
+    position: relative;
+    z-index: 1;
+    align-self: center;
     width: min(1000px, 92vw);
-    height: 500px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.backHome:hover {
+    color: #fff;
+}
+
+.card {
+    --slide: 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+
+    width: min(1000px, 92vw);
+    height: 560px;
 
     display: flex;
     position: relative;
@@ -45,7 +65,30 @@
     align-items: center;
     justify-content: center;
 
-    transition: all 0.7s ease;
+    /* Only animate what moves: cheaper and snappier than `transition: all` */
+    transition: transform var(--slide), border-radius var(--slide);
+    will-change: transform;
+}
+
+.formPanel {
+    flex-direction: column;
+}
+
+.formSwap {
+    width: 100%;
+    height: 100%;
+    animation: formIn 0.35s ease 0.12s both;
+}
+
+@keyframes formIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 .brandingPanel {
@@ -58,6 +101,13 @@
     position: relative;
 }
 
+.brandingContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 340px;
+}
+
 .brandName {
     font-size: 2.5rem;
     font-weight: 700;
@@ -67,48 +117,48 @@
 .tagline {
     font-size: 1.2rem;
     line-height: 1.5;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
 }
 
 .desc {
     font-size: 1rem;
     line-height: 1.5;
+    opacity: 0.9;
 }
 
 .footerText {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     margin-top: 2rem;
+    opacity: 0.75;
 }
 
 .toggleButton {
-    margin-top: 20px;
-    padding: 25px 20px;
+    margin-top: 28px;
+    padding: 14px 38px;
 
-    border: none;
+    border: 2px solid rgba(255, 255, 255, 0.9);
     border-radius: 50px;
 
-    cursor: pointer;
     color: white;
-    background: var(--primary);
+    background: transparent;
+    text-decoration: none;
 
     font-weight: 600;
     font-size: 16px;
+    letter-spacing: 0.3px;
 
-    transition: all 0.3s ease;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.registerToggleButton {
-    position: absolute;
-    top: 70px;
-    left: 0;
-    transform: translateX(-30px);
+.toggleButton:hover {
+    background: white;
+    color: var(--primary);
+    transform: translateY(-2px);
 }
 
-.loginToggleButton {
-    position: absolute;
-    top: 70px;
-    right: 0;
-    transform: translateX(30px);
+/* Shown only on phones, where the branding panel is hidden */
+.mobileSwitch {
+    display: none;
 }
 
 .loginMode .formPanel {
@@ -129,4 +179,75 @@
     border-top-right-radius: 100px;
     border-bottom-right-radius: 100px;
     transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .formPanel,
+    .brandingPanel,
+    .formSwap {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* PHONES & SMALL TABLETS: stacked card, no sliding panels */
+@media (max-width: 768px) {
+    .card {
+        flex-direction: column;
+        height: auto;
+        border-radius: 20px;
+    }
+
+    .formPanel,
+    .brandingPanel,
+    .loginMode .formPanel,
+    .loginMode .brandingPanel,
+    .registerMode .formPanel,
+    .registerMode .brandingPanel {
+        width: 100%;
+        height: auto;
+        transform: none;
+        border-radius: 0;
+    }
+
+    .brandingPanel {
+        order: -1;
+        padding: 1.25rem;
+    }
+
+    .brandName {
+        font-size: 1.8rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .tagline {
+        margin-bottom: 0;
+        font-size: 1rem;
+    }
+
+    .tagline br {
+        display: none;
+    }
+
+    .desc,
+    .footerText,
+    .toggleButton {
+        display: none;
+    }
+
+    .formSwap {
+        height: auto;
+    }
+
+    .mobileSwitch {
+        display: block;
+        padding: 0 24px 28px;
+        color: rgba(255, 255, 255, 0.9);
+        text-align: center;
+    }
+
+    .mobileSwitch a {
+        color: var(--accent-light);
+        font-weight: 600;
+    }
 }

@@ -72,3 +72,19 @@
     font-size: 1.5rem;
     color: var(--primary);
 }
+.resultCount {
+    text-align: center;
+    color: #777;
+    margin-bottom: -16px;
+}
+
+.clearFilters {
+    margin-left: 12px;
+    border: none;
+    background: none;
+    color: var(--primary);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}

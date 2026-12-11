@@ -1,37 +1,42 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Login from "./Login";
 import Register from "./Register";
 import styles from "../../styles/pages/Auth/authPage.module.css";
 
 export default function AuthPage() {
-    const navigate = useNavigate();
     const location = useLocation();
 
-    const [isLogin, setIsLogin] = useState(true);
+    // Derived straight from the URL: no extra render before the animation starts
+    const isLogin = location.pathname !== "/register";
 
-    useEffect(() => {
-        setIsLogin(location.pathname === "/login");
-    }, [location.pathname]);
-
-    const toggleToRegister = () => {
-        navigate("/register");
-    };
-
-    const toggleToLogin = () => {
-        navigate("/login");
-    };
+    // `replace` swaps the current history entry instead of adding one, so the
+    // browser's back button leaves the auth page instead of replaying every toggle.
+    // `state` keeps where the visitor came from (e.g. /checkout) across toggles.
+    const toggleProps = { replace: true, state: location.state };
 
     return (
         <div className={styles.container}>
+            <title>{isLogin ? "Login | Seed2See" : "Create Account | Seed2See"}</title>
+
+            <Link to="/" className={styles.backHome}>← Back to Seed2See</Link>
+
             <div
                 className={`${styles.card} ${
                     isLogin ? styles.loginMode : styles.registerMode
                 }`}
             >
-                {/* FORM SIDE */}
+                {/* FORM SIDE: keyed so the new form fades in while the panels slide */}
                 <div className={styles.formPanel}>
-                    {isLogin ? <Login /> : <Register />}
+                    <div key={isLogin ? "login" : "register"} className={styles.formSwap}>
+                        {isLogin ? <Login /> : <Register />}
+                    </div>
+
+                    <p className={styles.mobileSwitch}>
+                        {isLogin ? "New to Seed2See? " : "Already have an account? "}
+                        <Link to={isLogin ? "/register" : "/login"} {...toggleProps}>
+                            {isLogin ? "Create an account" : "Log in"}
+                        </Link>
+                    </p>
                 </div>
 
                 {/* BRANDING SIDE */}
@@ -40,27 +45,27 @@ export default function AuthPage() {
                         <h1 className={styles.brandName}>🌱 Seed2See</h1>
 
                         <p className={styles.tagline}>
-                            Plant Today.<br />
+                            Plant Today.<br />{" "}
                             Impact Tomorrow.
                         </p>
 
                         <p className={styles.desc}>
-                            Join our mission to promote sustainable living and environmental awareness.
+                            {isLogin
+                                ? "New here? Join our mission to promote sustainable living and environmental awareness."
+                                : "Already part of the community? Welcome back. Log in to continue."}
                         </p>
+
+                        <Link
+                            to={isLogin ? "/register" : "/login"}
+                            {...toggleProps}
+                            className={styles.toggleButton}
+                        >
+                            {isLogin ? "Create Account" : "Log In"}
+                        </Link>
 
                         <p className={styles.footerText}>
-                            &copy; 2026 Seed2See. All rights reserved.
+                            &copy; {new Date().getFullYear()} Seed2See. All rights reserved.
                         </p>
-
-                        {isLogin ? (
-                            <button className={`${styles.registerToggleButton} ${styles.toggleButton}`} onClick={toggleToRegister}>
-                                Create Account
-                            </button>
-                        ) : (
-                            <button className={`${styles.loginToggleButton} ${styles.toggleButton}`} onClick={toggleToLogin}>
-                                Login
-                            </button>
-                        )}
                     </div>
                 </div>
             </div>

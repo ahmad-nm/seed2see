@@ -1,0 +1,47 @@
+.section {
+    padding: 80px 24px;
+    max-width: 1248px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 36px;
+}
+
+.title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text-h);
+}
+
+.allLink {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.allLink:hover {
+    text-decoration: underline;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+}
+
+.grid > div {
+    height: 100%;
+}
+
+@media (max-width: 600px) {
+    .section {
+        padding: 56px 16px;
+    }
+}

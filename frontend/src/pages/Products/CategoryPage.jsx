@@ -1,104 +1,87 @@
-import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import Hero from "../../components/common/Hero";
 import { pickImage } from "../../utils/images";
 import styles from "../../styles/pages/categoryPage.module.css";
-import ProductCard from "../../components/products/ProductCard";
 import ProductsGrid from "../../components/products/ProductsGrid";
-import FilterBar from "../../components/CategoryFilterBar";
 import SearchBar from "../../components/SearchBar";
-import { useEffect, useState } from "react";
 import { fetchCategories } from "../../services/categoryService";
-import { fetchProducts } from "../../services/productService";
 import Pagination from "../../components/common/Pagination";
 import SortFilter from "../../components/SortFilterBar";
+import { SkeletonGrid } from "../../components/common/Skeleton";
+import gridStyles from "../../styles/components/products/productsGrid.module.css";
+import useProductListing from "../../hooks/useProductListing";
 
 export default function CategoryPage() {
     const { categorySlug } = useParams();
-    const [searchTerm, setSearchTerm] = useState("");
-    const [filterType, setFilterType] = useState("all");
-    const [categories, setCategories] = useState([]);
-    const [products, setProducts] = useState([]);
-    const [sort, setSort] = useState("");
-
-    const [pagination, setPagination] = useState({
-        currentPage: 1,
-        lastPage: 1,
-        total: 0,
-    });
-
-    const category = categories.find((cat) => cat.slug === categorySlug);
-    const categoryId = category ? category.id : null;
+    const [categories, setCategories] = useState(null); // null = still loading
 
     useEffect(() => {
-        async function getCategories() {
-            try {
-                const response = await fetchCategories();
-                setCategories(response.data);
-            } catch (error) {
+        fetchCategories()
+            .then((response) => setCategories(response.data))
+            .catch((error) => {
                 console.error("Error fetching categories:", error);
-            }
-        }
-
-        getCategories();
+                setCategories([]);
+            });
     }, []);
 
-    async function getProducts(page = 1) {
-        try {
-            const response = await fetchProducts({
-                page,
-                category_id: categoryId,
-                search: searchTerm,
-                sort: sort || null,
-            });
+    const category = categories?.find((cat) => cat.slug === categorySlug);
 
-            setProducts(response.data.data);
+    // Don't fetch until we know the category id: avoids briefly showing *all* products
+    const { products, meta, loading, error, search, sort, page, setFilters } = useProductListing({
+        categoryId: category ? String(category.id) : null,
+        enabled: Boolean(category),
+    });
 
-            setPagination({
-                currentPage: response.data.current_page,
-                lastPage: response.data.last_page,
-                total: response.data.total,
-            });
-        } catch (error) {
-            console.error(error);
-        }
+    const prettyName = category?.name
+        ?? categorySlug.slice(0, 1).toUpperCase() + categorySlug.slice(1).replace(/-/g, " ");
+
+    if (categories && !category) {
+        return (
+            <div className={styles.categoryProductsContainer}>
+                <title>Category not found | Seed2See</title>
+                <Hero title="Category not found" subtitle="It may have been renamed or removed." />
+                <p className={styles.notFound}>
+                    <Link to="/products">Browse all products →</Link>
+                </p>
+            </div>
+        );
     }
-
-    useEffect(() => {
-        getProducts(1);
-    }, [categorySlug, categoryId, searchTerm, filterType]);
 
     return (
         <div className={styles.categoryProductsContainer}>
-            <title>{`${category?.name || categorySlug} | Seed2See`}</title>
+            <title>{`${prettyName} | Seed2See`}</title>
+            {category?.description && <meta name="description" content={category.description} />}
 
             <Hero
                 title={category?.name || ""}
-                subtitle={`Explore our ${category?.name || ""} collection`}
+                subtitle={category ? `Explore our ${category.name} collection` : ""}
                 backgroundImage={pickImage(category, 1600)}
             />
 
-            <h2 className={styles.categoryProductsTitle}>
-                {categorySlug.slice(0, 1).toUpperCase() +
-                    categorySlug.slice(1).replace(/-/g, " ")}{" "}
-                Products
-            </h2>
+            <h2 className={styles.categoryProductsTitle}>{prettyName} Products</h2>
 
             <div className={styles.searchFilterBar}>
-                <SortFilter
-                    value={sort}
-                    setValue={setSort}
-                />
-
-                <SearchBar onChange={setSearchTerm} />
+                <SortFilter value={sort} setValue={(value) => setFilters({ sort: value })} />
+                <SearchBar initialValue={search} onChange={(value) => setFilters({ search: value }, { replace: true })} />
             </div>
-            
-            <ProductsGrid products={products} />
 
-            {pagination.lastPage > 1 && (
+            {!category || loading ? (
+                <SkeletonGrid count={4} className={gridStyles.productsGrid} />
+            ) : error ? (
+                <p className={styles.notFound}>We couldn&apos;t load products. Please try again.</p>
+            ) : (
+                <ProductsGrid products={products} />
+            )}
+
+            {meta.lastPage > 1 && (
                 <Pagination
-                    currentPage={pagination.currentPage}
-                    lastPage={pagination.lastPage}
-                    onPageChange={getProducts}
+                    currentPage={page}
+                    lastPage={meta.lastPage}
+                    onPageChange={(p) => {
+                        setFilters({ page: p > 1 ? String(p) : "" });
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
                 />
             )}
         </div>

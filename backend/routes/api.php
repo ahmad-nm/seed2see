@@ -6,6 +6,8 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\NewsletterController;
+use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Http\Request;
@@ -102,3 +104,27 @@ Route::middleware(['auth:sanctum','admin'])
         Route::delete('/messages/{id}',
             [AdminMessageController::class,'destroy']);
     });
+
+//========================== Blog routes==========================//
+Route::get('/posts', [PostController::class, 'index']);
+Route::get('/posts/tags', [PostController::class, 'tags']);
+Route::get('/posts/slug/{slug}', [PostController::class, 'showBySlug']);
+
+Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/posts', [PostController::class, 'adminIndex']);
+    Route::post('/posts/preview', [PostController::class, 'preview']);
+    Route::get('/posts/{id}', [PostController::class, 'adminShow'])->whereNumber('id');
+    Route::post('/posts', [PostController::class, 'store']);
+    Route::put('/posts/{id}', [PostController::class, 'update'])->whereNumber('id');
+    Route::delete('/posts/{id}', [PostController::class, 'destroy'])->whereNumber('id');
+});
+
+//========================== Newsletter routes==========================//
+Route::post('/newsletter', [NewsletterController::class, 'subscribe'])->middleware('throttle:5,1');
+Route::get('/newsletter/unsubscribe/{token}', [NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
+
+Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/subscribers', [NewsletterController::class, 'index']);
+    Route::get('/subscribers/export', [NewsletterController::class, 'export']);
+    Route::delete('/subscribers/{id}', [NewsletterController::class, 'destroy'])->whereNumber('id');
+});

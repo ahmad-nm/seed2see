@@ -76,3 +76,13 @@
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
+@media (max-width: 768px) {
+    .loginFormContainer {
+        padding: 28px 24px 16px;
+        gap: 20px;
+    }
+
+    .loginFormTitle {
+        font-size: 1.8rem;
+    }
+}

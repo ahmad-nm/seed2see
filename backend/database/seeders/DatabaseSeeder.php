@@ -2,28 +2,36 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+/**
+ *   php artisan db:seed            # everything that suits the current APP_ENV
+ *   php artisan migrate:fresh --seed   # local only: rebuild from scratch
+ *
+ * Every seeder only creates what is missing, so running it again is safe and
+ * never overwrites changes made in the admin panel.
+ *
+ * Production gets the essentials only (categories, admin account, starter
+ * guides); the demo catalogue and sample customers/messages are skipped.
+ */
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-
+        // Note: no WithoutModelEvents here. Post relies on its "saving" event
+        // to calculate reading time.
         $this->call([
-            ProductSeeder::class,
+            CategorySeeder::class,
+            AdminUserSeeder::class,
         ]);
+
+        if (! app()->environment('production')) {
+            $this->call([
+                ProductSeeder::class,
+                DemoDataSeeder::class,
+            ]);
+        }
+
+        $this->call(BlogSeeder::class);
     }
 }

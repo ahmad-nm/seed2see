@@ -63,3 +63,13 @@
     font-size: 1rem;
     text-align: center;
 }
+@media (max-width: 768px) {
+    .registerFormContainer {
+        padding: 28px 24px 16px;
+        gap: 20px;
+    }
+
+    .registerFormTitle {
+        font-size: 1.8rem;
+    }
+}

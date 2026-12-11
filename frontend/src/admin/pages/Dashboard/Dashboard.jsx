@@ -80,6 +80,32 @@ export default function Dashboard() {
                                 Categories available for products
                             </div>
                         </div>
+
+                        {dashboardData.stats.published_posts !== undefined && (
+                            <Link to="/admin/blog" className={styles.statCard} style={{ textDecoration: "none", color: "inherit" }}>
+                                <div className={styles.statLabel}>Growing Guides</div>
+                                <div className={styles.statNumber}>{dashboardData.stats.published_posts}</div>
+                                <div className={styles.statHint}>
+                                    Published{dashboardData.stats.draft_posts ? `, ${dashboardData.stats.draft_posts} draft${dashboardData.stats.draft_posts === 1 ? "" : "s"}` : ""}
+                                </div>
+                            </Link>
+                        )}
+
+                        {dashboardData.stats.active_subscribers !== undefined && (
+                            <Link to="/admin/subscribers" className={styles.statCard} style={{ textDecoration: "none", color: "inherit" }}>
+                                <div className={styles.statLabel}>Newsletter</div>
+                                <div className={styles.statNumber}>{dashboardData.stats.active_subscribers}</div>
+                                <div className={styles.statHint}>Active subscribers</div>
+                            </Link>
+                        )}
+
+                        {dashboardData.stats.out_of_stock_products > 0 && (
+                            <Link to="/admin/products" className={styles.statCard} style={{ textDecoration: "none", color: "inherit" }}>
+                                <div className={styles.statLabel}>Needs restock</div>
+                                <div className={styles.statNumber}>{dashboardData.stats.out_of_stock_products}</div>
+                                <div className={styles.statHint}>Products out of stock</div>
+                            </Link>
+                        )}
                     </section>
 
                     <section className={styles.activitySection}>

@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Product;
 use App\Models\Category;
+use App\Models\NewsletterSubscriber;
+use App\Models\Post;
 use Illuminate\Http\Request;
 use Spatie\Activitylog\Models\Activity;
 
@@ -149,6 +151,10 @@ class DashboardController extends Controller
             'total_users' => User::count(),
             'total_products' => Product::count(),
             'total_categories' => Category::count(),
+            'published_posts' => Post::published()->count(),
+            'draft_posts' => Post::whereNull('published_at')->count(),
+            'active_subscribers' => NewsletterSubscriber::whereNull('unsubscribed_at')->count(),
+            'out_of_stock_products' => Product::where('stock', '<=', 0)->count(),
         ];
 
         $activities = $this->formatActivities(

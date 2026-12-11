@@ -1,0 +1,69 @@
+.card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--bg);
+}
+
+.product {
+    width: 290px;
+    max-width: 100%;
+}
+
+.post {
+    width: 100%;
+    padding: 0 0 20px;
+    overflow: hidden;
+}
+
+.post .line {
+    margin: 0 20px;
+}
+
+.block {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #eef2ea 25%, #e2e9dc 50%, #eef2ea 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.3s ease-in-out infinite;
+}
+
+.image {
+    height: 200px;
+}
+
+.post .image {
+    border-radius: 0;
+    height: 210px;
+}
+
+.line {
+    height: 14px;
+}
+
+.title {
+    height: 22px;
+    width: 70%;
+}
+
+.short {
+    width: 45%;
+}
+
+.button {
+    height: 38px;
+    margin-top: 8px;
+}
+
+@keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .block {
+        animation: none;
+    }
+}

@@ -3,6 +3,8 @@
     justify-content: center;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 12px;
     margin-bottom: 20px;
 }
 
@@ -19,4 +21,9 @@
 .pageButton:hover {
     background-color: var(--accent);
     color: white;
+}
+.gap {
+    align-self: center;
+    padding: 0 4px;
+    color: #888;
 }
