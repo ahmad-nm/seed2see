@@ -1,7 +1,30 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import styles from "../../styles/components/layout/aboutTab.module.css";
+import { fetchCategories } from "../../services/categoryService";
+
+// Links to pages that do not exist yet (FAQ, Privacy Policy, Terms…)
+// were removed so the footer has no dead links. Add them back as the pages are built.
 
 export default function AboutTab() {
+    const [categories, setCategories] = useState([]);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        fetchCategories()
+            .then((response) => {
+                if (!cancelled) setCategories(response.data.slice(0, 5));
+            })
+            .catch(() => {
+                // The footer still works without categories
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
     return (
         <footer className={styles.footer}>
             <div className={styles.container}>
@@ -26,21 +49,17 @@ export default function AboutTab() {
                         </ul>
                     </div>
 
-                    {/* Products */}
+                    {/* Products: real categories from the shop */}
                     <div className={styles.linkSection}>
                         <h4 className={styles.sectionTitle}>Products</h4>
                         <ul className={styles.linkList}>
+                            {categories.map((category) => (
+                                <li key={category.id}>
+                                    <Link to={`/products/category/${category.slug}`}>{category.name}</Link>
+                                </li>
+                            ))}
                             <li>
-                                <a href="#seeds">Premium Seeds</a>
-                            </li>
-                            <li>
-                                <a href="#fertilizers">Organic Fertilizers</a>
-                            </li>
-                            <li>
-                                <a href="#tools">Farming Tools</a>
-                            </li>
-                            <li>
-                                <a href="#supplies">Supplies</a>
+                                <Link to="/products">All Products</Link>
                             </li>
                         </ul>
                     </div>
@@ -50,35 +69,10 @@ export default function AboutTab() {
                         <h4 className={styles.sectionTitle}>Help & Support</h4>
                         <ul className={styles.linkList}>
                             <li>
-                                <a href="#faq">FAQ</a>
+                                <Link to="/contact">Customer Support</Link>
                             </li>
                             <li>
-                                <a href="#guides">Growing Guides</a>
-                            </li>
-                            <li>
-                                <a href="#support">Customer Support</a>
-                            </li>
-                            <li>
-                                <a href="#community">Community Forum</a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    {/* Legal */}
-                    <div className={styles.linkSection}>
-                        <h4 className={styles.sectionTitle}>Legal</h4>
-                        <ul className={styles.linkList}>
-                            <li>
-                                <a href="#privacy">Privacy Policy</a>
-                            </li>
-                            <li>
-                                <a href="#terms">Terms of Service</a>
-                            </li>
-                            <li>
-                                <a href="#cookies">Cookie Policy</a>
-                            </li>
-                            <li>
-                                <a href="#disclaimer">Disclaimer</a>
+                                <Link to="/profile">My Account</Link>
                             </li>
                         </ul>
                     </div>

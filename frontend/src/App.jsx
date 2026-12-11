@@ -2,119 +2,126 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+import { lazy, Suspense } from "react";
+
+// Shop pages ship in the main bundle so browsing is instant.
 import Home from "./pages/Home/Home";
-import About from "./pages/About/About";
 import MainLayout from "./layouts/MainLayout";
-import Contact from "./pages/Contact/Contact";
 import Products from "./pages/Products/Products";
 import CategoryPage from "./pages/Products/CategoryPage";
 import ProductDetails from "./pages/Products/ProductDetails";
 import ScrollToTop from "./hooks/ScrollToTop";
-import AuthLayout from "./layouts/AuthLayout";
-import Login from "./pages/Auth/Login";
-import Register from "./pages/Auth/Register";
-import Profile from "./pages/Auth/Profile";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
-import AuthPage from "./pages/Auth/AuthPage";
-import VerifyEmail from "./pages/Auth/VerifyEmail";
-import ForgotPassword from "./pages/Auth/ForgotPassword/ForgotPassword";
-import ResetPassword from "./pages/Auth/ForgotPassword/ResetPassword";
-import Categories from "./admin/pages/Categories/Categories";
-import AdminProducts from "./admin/pages/Products/Products";
-import AdminLayout from "./admin/layout/AdminLayout";
-import CreateCategory from "./admin/pages/Categories/CreateCategory";
-import EditCategory from "./admin/pages/Categories/EditCategory";
-import CreateProduct from "./admin/pages/Products/CreateProduct";
-import EditProduct from "./admin/pages/Products/EditProduct";
-import Checkout from "./pages/Checkout/Checkout";
-import UserManagement from "./admin/pages/Users/UserManagement";
-import Dashboard from "./admin/pages/Dashboard/Dashboard";
-import ContactMessages from "./admin/pages/ContactMessages/ContactMessages";
-import ActivitiesPage from "./admin/pages/Dashboard/ActivitiesPage";
-import AdminLogin from "./admin/pages/Login/AdminLogin";
 import AdminProtectedRoute from "./admin/components/AdminProtectedRoute";
+
+// Everything else is downloaded only when it is first visited.
+// The admin panel in particular never reaches regular visitors.
+const About = lazy(() => import("./pages/About/About"));
+const Contact = lazy(() => import("./pages/Contact/Contact"));
+const AuthLayout = lazy(() => import("./layouts/AuthLayout"));
+const AuthPage = lazy(() => import("./pages/Auth/AuthPage"));
+const Profile = lazy(() => import("./pages/Auth/Profile"));
+const VerifyEmail = lazy(() => import("./pages/Auth/VerifyEmail"));
+const ForgotPassword = lazy(() => import("./pages/Auth/ForgotPassword/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/Auth/ForgotPassword/ResetPassword"));
+const Checkout = lazy(() => import("./pages/Checkout/Checkout"));
+
+const AdminLayout = lazy(() => import("./admin/layout/AdminLayout"));
+const AdminLogin = lazy(() => import("./admin/pages/Login/AdminLogin"));
+const Dashboard = lazy(() => import("./admin/pages/Dashboard/Dashboard"));
+const ActivitiesPage = lazy(() => import("./admin/pages/Dashboard/ActivitiesPage"));
+const Categories = lazy(() => import("./admin/pages/Categories/Categories"));
+const CreateCategory = lazy(() => import("./admin/pages/Categories/CreateCategory"));
+const EditCategory = lazy(() => import("./admin/pages/Categories/EditCategory"));
+const AdminProducts = lazy(() => import("./admin/pages/Products/Products"));
+const CreateProduct = lazy(() => import("./admin/pages/Products/CreateProduct"));
+const EditProduct = lazy(() => import("./admin/pages/Products/EditProduct"));
+const UserManagement = lazy(() => import("./admin/pages/Users/UserManagement"));
+const ContactMessages = lazy(() => import("./admin/pages/ContactMessages/ContactMessages"));
 
 function App() {
     return (
         <BrowserRouter>
             <ScrollToTop />
 
-            <Routes>
-                <Route element={<AuthLayout />}>
-                    <Route path="/login" element={<AuthPage />} />
-                    <Route path="/register" element={<AuthPage />} />
-                </Route>
+            <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
+                <Routes>
+                    <Route element={<AuthLayout />}>
+                        <Route path="/login" element={<AuthPage />} />
+                        <Route path="/register" element={<AuthPage />} />
+                    </Route>
 
-                <Route element={<MainLayout />}>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/products" element={<Products />} />
+                    <Route element={<MainLayout />}>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/products" element={<Products />} />
+                        <Route
+                            path="/products/category/:categorySlug"
+                            element={<CategoryPage />}
+                        />
+                        <Route path="/products/:productSlug" element={<ProductDetails />} />
+                        <Route path="/about" element={<About />} />
+                        <Route path="/contact" element={<Contact />} />
+                    </Route>
+
                     <Route
-                        path="/products/category/:categorySlug"
-                        element={<CategoryPage />}
+                        path="/profile"
+                        element={
+                            <ProtectedRoute>
+                                <Profile />
+                            </ProtectedRoute>
+                        }
                     />
-                    <Route path="/products/:productSlug" element={<ProductDetails />} />
-                    <Route path="/about" element={<About />} />
-                    <Route path="/contact" element={<Contact />} />
-                </Route>
 
-                <Route
-                    path="/profile"
-                    element={
-                        <ProtectedRoute>
-                            <Profile />
-                        </ProtectedRoute>
-                    }
-                />
+                    <Route
+                        path="/checkout"
+                        element={
+                            <ProtectedRoute>
+                                <Checkout />
+                            </ProtectedRoute>
+                        }
+                    />
 
-                <Route
-                    path="/checkout"
-                    element={
-                        <ProtectedRoute>
-                            <Checkout />
-                        </ProtectedRoute>
-                    }
-                />
+                    <Route
+                        path="/verify-email"
+                        element={
+                            <ProtectedRoute>
+                                <VerifyEmail />
+                            </ProtectedRoute>
+                        }
+                    />
 
-                <Route
-                    path="/verify-email"
-                    element={
-                        <ProtectedRoute>
-                            <VerifyEmail />
-                        </ProtectedRoute>
-                    }
-                />
+                    <Route path="/forgot-password" element={<ForgotPassword />} />
+                    <Route path="/reset-password" element={<ResetPassword />} />
 
-                <Route path="/forgot-password" element={<ForgotPassword />} />
-                <Route path="/reset-password" element={<ResetPassword />} />
+                    {/* Admin Routes */}
+                    <Route path="/admin/login" element={<AdminLogin />} />
 
-                {/* Admin Routes */}
-                <Route path="/admin/login" element={<AdminLogin />} />
+                    <Route path="/admin" 
+                        element={
+                            <AdminProtectedRoute>
+                                <AdminLayout />
+                            </AdminProtectedRoute>
+                        }
+                    >
+                        <Route index element={<Dashboard />} />                
+                        <Route path="dashboard" element={<Dashboard />} />
 
-                <Route path="/admin" 
-                    element={
-                        <AdminProtectedRoute>
-                            <AdminLayout />
-                        </AdminProtectedRoute>
-                    }
-                >
-                    <Route index element={<Dashboard />} />                
-                    <Route path="dashboard" element={<Dashboard />} />
+                        <Route path="categories" element={<Categories />} />
+                        <Route path="categories/create" element={<CreateCategory />} />
+                        <Route path="categories/edit/:id" element={<EditCategory />} />
 
-                    <Route path="categories" element={<Categories />} />
-                    <Route path="categories/create" element={<CreateCategory />} />
-                    <Route path="categories/edit/:id" element={<EditCategory />} />
+                        <Route path="products" element={<AdminProducts />} />
+                        <Route path="products/create" element={<CreateProduct />} />
+                        <Route path="products/edit/:id" element={<EditProduct />} />
 
-                    <Route path="products" element={<AdminProducts />} />
-                    <Route path="products/create" element={<CreateProduct />} />
-                    <Route path="products/edit/:id" element={<EditProduct />} />
+                        <Route path="users" element={<UserManagement />} />
 
-                    <Route path="users" element={<UserManagement />} />
+                        <Route path="messages" element={<ContactMessages />} />
 
-                    <Route path="messages" element={<ContactMessages />} />
-
-                    <Route path="activities" element={<ActivitiesPage />} />
-                </Route>
-            </Routes>
+                        <Route path="activities" element={<ActivitiesPage />} />
+                    </Route>
+                </Routes>
+            </Suspense>
 
             <ToastContainer
                 position="top-right"

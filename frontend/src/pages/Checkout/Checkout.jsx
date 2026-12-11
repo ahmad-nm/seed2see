@@ -2,9 +2,18 @@ import Input from "../../components/common/Input";
 import { useCart } from "../../context/CartContext";
 import styles from "../../styles/pages/Checkout/checkout.module.css";
 import { useState } from "react";
+import SmartImage from "../../components/common/SmartImage";
 
 export default function Checkout() {
     const { cart, clearCart } = useCart();
+
+    // Hooks must run before any early return (an empty cart used to crash this page)
+    const [customer, setCustomer] = useState({
+        fullName: "",
+        phone: "",
+        address: "",
+        notes: "",
+    });
 
     if (cart.length === 0) {
         return (
@@ -17,13 +26,6 @@ export default function Checkout() {
             </div>
         );
     }
-
-    const [customer, setCustomer] = useState({
-        fullName: "",
-        phone: "",
-        address: "",
-        notes: "",
-    });
 
     const subtotal = cart.reduce(
         (sum, item) => sum + item.price * item.qty,
@@ -143,9 +145,10 @@ export default function Checkout() {
                                 key={item.id}
                                 className={styles.product}
                             >
-                                <img
-                                    src={item.image_url}
+                                <SmartImage
+                                    item={item}
                                     alt={item.name}
+                                    sizes="80px"
                                 />
 
                                 <div className={styles.productInfo}>

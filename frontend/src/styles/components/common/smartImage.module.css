@@ -1,0 +1,22 @@
+/* Soft green block that gently pulses until the real image has arrived. */
+.image {
+    display: block;
+    background-color: #eef2ea;
+    animation: pulse 1.4s ease-in-out infinite;
+}
+
+.image.loaded {
+    background-color: transparent;
+    animation: none;
+}
+
+@keyframes pulse {
+    0%, 100% { background-color: #eef2ea; }
+    50% { background-color: #e0e8d8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image {
+        animation: none;
+    }
+}

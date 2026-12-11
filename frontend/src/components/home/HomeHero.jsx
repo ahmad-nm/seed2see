@@ -3,49 +3,76 @@ import { useNavigate } from 'react-router-dom';
 
 import styles from '../../styles/components/home/hero.module.css';
 
-import hero1 from '../../assets/images/hero/bg7.png';
-import hero2 from '../../assets/images/hero/bg8.jpg';
-import hero3 from '../../assets/images/hero/bg4.jpeg';
+import hero1 from '../../assets/images/hero/hero-1.webp';
+import hero1Small from '../../assets/images/hero/hero-1-sm.webp';
+import hero2 from '../../assets/images/hero/hero-2.webp';
+import hero2Small from '../../assets/images/hero/hero-2-sm.webp';
+import hero3 from '../../assets/images/hero/hero-3.webp';
+import hero3Small from '../../assets/images/hero/hero-3-sm.webp';
+
+const SLIDES = [
+    {
+        image: hero1,
+        imageSmall: hero1Small,
+        title: "Growing a greener future",
+        description: "Community-led planting initiative"
+    },
+    {
+        image: hero2,
+        imageSmall: hero2Small,
+        title: "Sustainable living",
+        description: "Eco-friendly practices for a better tomorrow"
+    },
+    {
+        image: hero3,
+        imageSmall: hero3Small,
+        title: "Protecting our planet",
+        description: "Conservation efforts for future generations"
+    }
+];
+
+const SLIDE_INTERVAL_MS = 5000;
+
+// Phones (even at 2x pixel density) look sharp with the 960px versions.
+function useSmallImages() {
+    const query = '(max-width: 600px)';
+    const [small, setSmall] = useState(() => window.matchMedia(query).matches);
+
+    useEffect(() => {
+        const media = window.matchMedia(query);
+        const onChange = (e) => setSmall(e.matches);
+        media.addEventListener('change', onChange);
+        return () => media.removeEventListener('change', onChange);
+    }, []);
+
+    return small;
+}
 
 export default function HomeHero() {
     const [currentSlide, setCurrentSlide] = useState(0);
     const navigate = useNavigate();
+    const small = useSmallImages();
+
+    const imageOf = (slide) => (small ? slide.imageSmall : slide.image);
 
     useEffect(() => {
         const interval = setInterval(() => {
-            setCurrentSlide((prev) => (prev + 1) % slides.length);
-        }, 5000);
+            setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
+        }, SLIDE_INTERVAL_MS);
         return () => clearInterval(interval);
     }, []);
 
-    const slides = [
-        {
-            image: hero1,
-            title: "Growing a greener future",
-            description: "Community-led planting initiative"
-        },
-        {
-            image: hero2,
-            title: "Sustainable living",
-            description: "Eco-friendly practices for a better tomorrow"
-        },
-        {
-            image: hero3,
-            title: "Protecting our planet",
-            description: "Conservation efforts for future generations"
-        }
-    ]
-
+    const slide = SLIDES[currentSlide];
 
     return (
-        <section className={styles.hero} style={{ backgroundImage: `url(${slides[currentSlide].image})` }}>
+        <section className={styles.hero} style={{ backgroundImage: `url(${imageOf(slide)})` }}>
             <div className={styles.heroOverlay} />
 
             <div className={styles.heroContent}>
-                <h1>{slides[currentSlide].title}</h1>
-                <p>{slides[currentSlide].description}</p>
+                <h1>{slide.title}</h1>
+                <p>{slide.description}</p>
 
-                <button 
+                <button
                     onClick={() => navigate('/about', { state: { scrollTo: 'join' } })}
                 >
                     Join us
@@ -53,9 +80,10 @@ export default function HomeHero() {
             </div>
 
             <div className={styles.dots}>
-                {slides.map((_, index) => (
+                {SLIDES.map((_, index) => (
                     <button
                         key={index}
+                        aria-label={`Show slide ${index + 1}`}
                         className={
                             index === currentSlide
                                 ? styles.activeDot

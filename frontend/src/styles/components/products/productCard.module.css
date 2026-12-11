@@ -5,6 +5,8 @@
     padding: 16px;
     text-align: center;
     max-width: 290px;
+    display: flex;
+    flex-direction: column;
     transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
@@ -56,9 +58,11 @@
     font-size: 0.9rem;
     color: #666;
     margin-bottom: 16px;
+    flex-grow: 1;
 }
 
 .productActionButtons {
+    margin-top: auto;
     display: flex;
     align-items: center;
     gap: 10px;

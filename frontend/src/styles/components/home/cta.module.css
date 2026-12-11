@@ -8,7 +8,7 @@
     align-items: center;
     justify-content: center;
     min-height: 500px;
-    background-image: url('../../../assets/images/bg5.jpeg');
+    background-image: url('../../../assets/images/cta-bg.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -97,6 +97,10 @@
     text-transform: uppercase;
     letter-spacing: 0.5px;
     min-width: 160px;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
 }
 
 .ctaButton.primary {

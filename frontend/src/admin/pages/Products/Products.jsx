@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 import styles from "../../styles/pages/products/products.module.css";
 import DeleteModal from "../../components/DeleteModal";
 import { useEffect, useState } from "react";
 import { deleteProduct, fetchProducts } from "../../services/adminProductsServices";
 
-import prodImg from "../../../assets/images/empt_img.png";
 import Pagination from "../../../components/common/Pagination";
+import SmartImage from "../../../components/common/SmartImage";
 
 export default function Products() {
     const [products, setProducts] = useState([]);
@@ -89,7 +90,7 @@ export default function Products() {
                         (
                             products.map((product) => (
                                 <div key={product.id} className={styles.productItem}>
-                                    <img src={product.image_url || prodImg} alt={product.name} className={styles.productImage} />
+                                    <SmartImage item={product} alt={product.name} className={styles.productImage} sizes="120px" />
 
                                     <div className={styles.productInfo}>
                                         <h2 className={styles.productName}>{product.name}</h2>

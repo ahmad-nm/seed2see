@@ -8,8 +8,8 @@ export default function ProductsGrid({ products }) {
                 <p className={styles.noProductsMessage}>No products found.</p>
             ) : (
                 <div className={styles.productsGrid}>
-                    {products.map((product, index) => (
-                        <ProductCard key={index} product={product} />
+                    {products.map((product) => (
+                        <ProductCard key={product.id} product={product} />
                     ))}
                 </div>
             )}

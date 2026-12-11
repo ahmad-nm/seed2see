@@ -1,4 +1,4 @@
-import introImg from '../../assets/images/bg6.jpeg';
+import introImg from '../../assets/images/about-intro.webp';
 import styles from '../../styles/components/home/aboutIntro.module.css';
 
 export default function AboutIntro() {
@@ -12,7 +12,7 @@ export default function AboutIntro() {
             </div>
 
             <div className={styles.introImageContainer}>
-                <img className={styles.introImg} src={introImg} alt="About Us" />
+                <img className={styles.introImg} src={introImg} alt="About Us" width="1000" height="750" loading="lazy" decoding="async" />
             </div>
         </div>
     )

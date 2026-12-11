@@ -2,6 +2,7 @@ import styles from "../../../styles/components/common/cartDrawer.module.css";
 import { useCart } from "../../../context/CartContext";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
+import SmartImage from "../SmartImage";
 
 export default function CartDrawer() {
     const {
@@ -48,7 +49,7 @@ export default function CartDrawer() {
                         <div key={item.id} className={styles.item}>
                             <div className={styles.itemDetails}>
                                 <div className={styles.imageWrapper}>
-                                    <img src={item.image_url} alt="no img" />
+                                    <SmartImage item={item} alt={item.name} sizes="80px" />
                                 </div>
                                 <div className={styles.itemInfo}>
                                     <strong>{item.name}</strong>

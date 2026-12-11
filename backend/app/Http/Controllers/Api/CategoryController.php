@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Services\ImageService;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Spatie\Activitylog\Models\Activity;
 
@@ -57,9 +57,8 @@ class CategoryController extends Controller
                 $validated['slug'] = Str::slug($validated['name']);
             }
 
-            if($request->hasFile('image')) {
-                $imagePath = $request->file('image')->store('categories', 'public');
-                $validated['image'] = $imagePath;
+            if ($request->hasFile('image')) {
+                $validated['image'] = ImageService::store($request->file('image'), 'categories');
             }
 
             $category = Category::create($validated);
@@ -113,13 +112,9 @@ class CategoryController extends Controller
 
             if ($request->hasFile('image')) {
 
-                if ($category->image) {
-                    Storage::disk('public')->delete($category->image);
-                }
+                ImageService::delete($category->image);
 
-                $validated['image'] = $request
-                    ->file('image')
-                    ->store('categories', 'public');
+                $validated['image'] = ImageService::store($request->file('image'), 'categories');
             }
 
             if (isset($validated['name'])) {
@@ -165,9 +160,7 @@ class CategoryController extends Controller
             ], 404);
         }
 
-        if ($category->image) {
-            Storage::disk('public')->delete($category->image);
-        }
+        ImageService::delete($category->image);
 
         $category->delete();
 

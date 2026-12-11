@@ -10,6 +10,7 @@ import styles from "../../styles/pages/home.module.css";
 export default function Home() {
     return (
         <div className={styles.Home}>
+            <title>Seed2See | Sustainable Seeds & Natural Products</title>
             <HomeHero />
             <AboutIntro />
             <StatsBar />

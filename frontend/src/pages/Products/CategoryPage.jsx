@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
-import Hero from "../../components/common/hero";
+import Hero from "../../components/common/Hero";
+import { pickImage } from "../../utils/images";
 import styles from "../../styles/pages/categoryPage.module.css";
 import ProductCard from "../../components/products/ProductCard";
 import ProductsGrid from "../../components/products/ProductsGrid";
@@ -68,10 +69,12 @@ export default function CategoryPage() {
 
     return (
         <div className={styles.categoryProductsContainer}>
+            <title>{`${category?.name || categorySlug} | Seed2See`}</title>
+
             <Hero
                 title={category?.name || ""}
                 subtitle={`Explore our ${category?.name || ""} collection`}
-                backgroundImage={category?.image_url}
+                backgroundImage={pickImage(category, 1600)}
             />
 
             <h2 className={styles.categoryProductsTitle}>

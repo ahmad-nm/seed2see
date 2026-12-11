@@ -3,7 +3,9 @@ import styles from "../../styles/pages/productDetails.module.css";
 import { fetchProductBySlug } from "../../services/productService";
 import { useEffect, useState } from "react";
 import { useCart } from "../../context/CartContext";
-import Hero from "../../components/common/hero";
+import Hero from "../../components/common/Hero";
+import SmartImage from "../../components/common/SmartImage";
+import { pickImage } from "../../utils/images";
 
 export default function ProductDetails() {
     const { productSlug } = useParams();
@@ -39,19 +41,23 @@ export default function ProductDetails() {
 
     return (
         <div className={styles.productDetailsContainer}>
+            <title>{`${product.name} | Seed2See`}</title>
+
             <Hero 
                 title={product.name}
-                subtitle={product.category.name} 
-                backgroundImage={product.image_url || "https://via.placeholder.com/300"} 
+                subtitle={product.category?.name} 
+                backgroundImage={pickImage(product, 1600)} 
             />
             
             <div className={styles.productDetailsCardContainer}>
                 <div className={styles.card}>
                     <div className={styles.imageSection}>
-                        <img
-                            src={product.image_url || "https://via.placeholder.com/300"}
+                        <SmartImage
+                            item={product}
                             alt={product.name}
                             className={styles.image}
+                            sizes="(max-width: 860px) 100vw, 600px"
+                            priority
                         />
                     </div>
 
