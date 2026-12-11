@@ -3,37 +3,37 @@ import { useNavigate } from 'react-router-dom';
 
 import styles from '../../styles/components/home/hero.module.css';
 
-import hero1 from '../../assets/images/hero/hero-1.webp';
-import hero1Small from '../../assets/images/hero/hero-1-sm.webp';
-import hero2 from '../../assets/images/hero/hero-2.webp';
-import hero2Small from '../../assets/images/hero/hero-2-sm.webp';
+import hero4 from '../../assets/images/hero/hero-4.webp';
+import hero4Small from '../../assets/images/hero/hero-4-sm.webp';
+import hero5 from '../../assets/images/hero/hero-5.webp';
+import hero5Small from '../../assets/images/hero/hero-5-sm.webp';
 import hero3 from '../../assets/images/hero/hero-3.webp';
 import hero3Small from '../../assets/images/hero/hero-3-sm.webp';
 
 const SLIDES = [
     {
-        image: hero1,
-        imageSmall: hero1Small,
-        title: "Growing a greener future",
-        description: "Community-led planting initiative"
+        image: hero4,
+        imageSmall: hero4Small,
+        title: "Seeds are our life & culture",
+        description: "Authentic, Sustainable Seeds – Modern Roots"
     },
     {
-        image: hero2,
-        imageSmall: hero2Small,
-        title: "Sustainable living",
-        description: "Eco-friendly practices for a better tomorrow"
+        image: hero5,
+        imageSmall: hero5Small,
+        title: "Conserve today, to preserve tomorrow",
+        description: "Conserving to future generations"
     },
     {
         image: hero3,
         imageSmall: hero3Small,
         title: "Protecting our planet",
-        description: "Conservation efforts for future generations"
+        description: "Eco-friendly practices for a better tomorrow"
     }
 ];
 
 const SLIDE_INTERVAL_MS = 5000;
 
-// Phones (even at 2x pixel density) look sharp with the 960px versions.
+// Phones get the smaller square versions (the wide ones would be cropped anyway).
 function useSmallImages() {
     const query = '(max-width: 600px)';
     const [small, setSmall] = useState(() => window.matchMedia(query).matches);
