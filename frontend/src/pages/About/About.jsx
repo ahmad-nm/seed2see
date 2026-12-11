@@ -261,16 +261,6 @@ export default function About() {
                 </div>
             </section>
 
-            {/* Closing Quote */}
-            <section className={styles.quoteSection}>
-                <div className={styles.quoteContent}>
-                    <span className={styles.quoteMark}>“</span>
-                    <blockquote className={styles.quoteText}>
-                        It is useful to know the laws of nature - for that enables us to obey them.  To act otherwise would be to rise in revolt against heaven." -- Adolf Hitler                    </blockquote>
-                    <p className={styles.quoteAuthor}>— Seed2See</p>
-                </div>
-            </section>
-
             {/* Join Our Community */}
             <section className={styles.joinCommunity} id="join">
                 <div className={styles.joinContent}>
