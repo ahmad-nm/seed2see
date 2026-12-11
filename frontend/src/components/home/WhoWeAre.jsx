@@ -1,11 +1,11 @@
 import styles from "../../styles/components/home/whoWeAre.module.css";
-import whoWeAreImg from "../../assets/images/bg9.jpg";
+import whoWeAreImg from "../../assets/images/who-we-are.webp";
 
 export default function WhoWeAre() {
     return (
         <div className={styles.WhoWeAre}>
             <div className={styles.imageSection}>
-                <img src={whoWeAreImg} alt="Who We Are" className={styles.whoWeAreImg} />
+                <img src={whoWeAreImg} alt="Who We Are" className={styles.whoWeAreImg} width="1024" height="678" loading="lazy" decoding="async" />
             </div>
 
             <div className={styles.textSection}>

@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import styles from "../../styles/components/products/categoryCard.module.css";
+import SmartImage from "../common/SmartImage";
 
 export default function CategoryCard({ category }) {
     const navigate = useNavigate();
@@ -12,9 +13,13 @@ export default function CategoryCard({ category }) {
 
     return (
         <div className={styles.categoryCard} onClick={handleCategoryClick}>
-            <img src={category.image_url} alt={category.name} className={styles.categoryImage} />
+            <SmartImage
+                item={category}
+                alt={category.name}
+                className={styles.categoryImage}
+                sizes="(max-width: 600px) 90vw, 300px"
+            />
             <h2 className={styles.categoryTitle}>{category.name}</h2>
-            {/* <p className={styles.categoryDescription}>{category.description}</p> */}
         </div>
     );
 }

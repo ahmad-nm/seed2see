@@ -54,6 +54,7 @@ export default function Contact() {
 
     return (
         <div className={styles.contactContainer}>
+            <title>Contact | Seed2See</title>
             <div className={styles.contactHeroSection}>
                 <div className={styles.contactHeroOverlay}></div>
                 <h1 className={styles.contactHeroTitle}>Contact Us</h1>

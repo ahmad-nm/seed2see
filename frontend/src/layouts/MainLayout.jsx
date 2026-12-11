@@ -1,7 +1,7 @@
+import { Suspense } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import AboutTab from "../components/layout/AboutTab";
 import Navbar from "../components/layout/Navbar";
-import { useTheme } from "../hooks/useTheme";
 import CartFloatingButton from "../components/common/cart/CartFloatingButton";
 import CartDrawer from "../components/common/cart/CartDrawer";
 
@@ -14,7 +14,9 @@ export default function MainLayout() {
         <div style={{ position: "relative" }}>
             <Navbar />
             <main>
-                <Outlet />
+                <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
+                    <Outlet />
+                </Suspense>
             </main>
             {showCart &&
                 <>

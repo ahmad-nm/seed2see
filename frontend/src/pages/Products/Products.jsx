@@ -4,8 +4,8 @@ import ProductCard from "../../components/products/ProductCard";
 import SearchBar from "../../components/SearchBar";
 import styles from "../../styles/pages/products.module.css";
 import ProductsGrid from "../../components/products/ProductsGrid";
-import Hero from "../../components/common/hero";
-import heroProdImg from "../../assets/images/bg10.jpg";
+import Hero from "../../components/common/Hero";
+import heroProdImg from "../../assets/images/products-hero.webp";
 import { fetchCategories } from "../../services/categoryService";
 import { fetchProducts } from "../../services/productService";
 import Pagination from "../../components/common/Pagination";
@@ -71,6 +71,8 @@ export default function Products() {
 
     return (
         <div className={styles.productsContainer}>
+            <title>Products | Seed2See</title>
+
             <Hero
                 title="Our Products"
                 subtitle="Discover our range of sustainable and eco-friendly products"

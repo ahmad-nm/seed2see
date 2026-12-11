@@ -19,7 +19,13 @@ export const createCategory = async (categoryData) => {
 }
 
 export const updateCategory = async (id, categoryData) => {
-    const response = await api.put(`/api/admin/categories/${id}`, categoryData, {
+    // PHP only parses multipart bodies (fields + files) on POST, so a real PUT arrives
+    // empty. Send POST and let Laravel treat it as PUT via the _method field.
+    if (categoryData instanceof FormData) {
+        categoryData.set("_method", "PUT");
+    }
+
+    const response = await api.post(`/api/admin/categories/${id}`, categoryData, {
         headers: {
             'Content-Type': 'multipart/form-data'
         }

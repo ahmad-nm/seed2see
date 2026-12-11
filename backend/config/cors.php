@@ -19,7 +19,11 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['http://localhost:5173'],
+    // Comma-separated list in .env, e.g. CORS_ALLOWED_ORIGINS=https://seed2see.com,https://www.seed2see.com
+    'allowed_origins' => array_values(array_filter(array_map('trim', explode(',', env(
+        'CORS_ALLOWED_ORIGINS',
+        'https://seed2see.com,https://www.seed2see.com,http://localhost:5173'
+    ))))),
 
     'allowed_origins_patterns' => [],
 
@@ -27,7 +31,8 @@ return [
 
     'exposed_headers' => [],
 
-    'max_age' => 0,
+    // Let browsers reuse the CORS preflight answer for 2 hours (Chrome's maximum)
+    'max_age' => 7200,
 
     'supports_credentials' => true,
 

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "../../styles/components/home/cta.module.css";
 
 export default function CTA() {
@@ -12,12 +13,12 @@ export default function CTA() {
                 </p>
 
                 <div className={styles.buttonGroup}>
-                    <button className={`${styles.ctaButton} ${styles.primary}`} onClick={() => window.location.href = '/register'}>
+                    <Link to="/register" className={`${styles.ctaButton} ${styles.primary}`}>
                         Get Started
-                    </button>
-                    <button className={`${styles.ctaButton} ${styles.secondary}`} onClick={() => window.location.href = '/about'}>
+                    </Link>
+                    <Link to="/about" className={`${styles.ctaButton} ${styles.secondary}`}>
                         Learn More
-                    </button>
+                    </Link>
                 </div>
             </div>
         </section>

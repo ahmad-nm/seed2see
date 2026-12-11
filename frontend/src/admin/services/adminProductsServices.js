@@ -19,7 +19,13 @@ export const createProduct = async (productData) => {
 }
 
 export const updateProduct = async (id, productData) => {
-    const response = await api.put(`/api/admin/products/${id}`, productData, {
+    // PHP only parses multipart bodies (fields + files) on POST, so a real PUT arrives
+    // empty. Send POST and let Laravel treat it as PUT via the _method field.
+    if (productData instanceof FormData) {
+        productData.set("_method", "PUT");
+    }
+
+    const response = await api.post(`/api/admin/products/${id}`, productData, {
         headers: {
             'Content-Type': 'multipart/form-data'
         }

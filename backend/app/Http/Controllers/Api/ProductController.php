@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Services\ImageService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Spatie\Activitylog\Models\Activity;
 
@@ -51,8 +51,6 @@ class ProductController extends Controller
             default:
                 $query->latest();
         }
-
-        \Illuminate\Support\Facades\Log::info($request->all());
 
         return response()->json(
             $query->paginate(
@@ -132,8 +130,7 @@ class ProductController extends Controller
         }
 
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('products', 'public');
-            $validated['image'] = $imagePath;
+            $validated['image'] = ImageService::store($request->file('image'), 'products');
         }
 
         $product = Product::create($validated);
@@ -199,12 +196,9 @@ class ProductController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            if ($product->image) {
-                Storage::disk('public')->delete($product->image);
-            }
+            ImageService::delete($product->image);
 
-            $imagePath = $request->file('image')->store('products', 'public');
-            $validated['image'] = $imagePath;
+            $validated['image'] = ImageService::store($request->file('image'), 'products');
         }
 
         $old = $product->only(['name', 'slug', 'description', 'price', 'stock', 'image', 'carbon_score', 'is_sustainable']);
@@ -236,9 +230,7 @@ class ProductController extends Controller
             ], 404);
         }
 
-        if ($product->image) {
-            Storage::disk('public')->delete($product->image);
-        }
+        ImageService::delete($product->image);
 
         $product->delete();
 

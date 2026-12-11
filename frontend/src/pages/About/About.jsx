@@ -32,6 +32,7 @@ export default function About() {
 
     return (
         <div className={styles.container}>
+            <title>About Us | Seed2See</title>
             {/* Enhanced Hero Section */}
             <section className={styles.hero}>
                 <div className={styles.heroBackground}>

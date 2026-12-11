@@ -4,8 +4,8 @@ import { deleteCategory, fetchCategories } from "../../services/adminCategorySer
 import { Link } from "react-router-dom";
 import DeleteModal from "../../components/DeleteModal";
 import styles from "../../styles/pages/categories/categories.module.css";
-import catImg from "../../../assets/images/empt_img.png";
 import { toast } from "react-toastify";
+import SmartImage from "../../../components/common/SmartImage";
 
 export default function Categories() {
     const [categories, setCategories] = useState([]);
@@ -74,10 +74,11 @@ export default function Categories() {
                 ) : (
                     categories.map((category) => (
                         <div key={category.id} className={styles.categoryItem}>
-                            <img
-                                src={category.image_url || catImg}
+                            <SmartImage
+                                item={category}
                                 alt={category.name}
                                 className={styles.categoryImage}
+                                sizes="160px"
                             />
 
                             <div className={styles.categoryInfo}>

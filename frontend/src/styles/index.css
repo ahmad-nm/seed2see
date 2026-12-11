@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+/* Outfit font is loaded from index.html (non-blocking <link> with preconnect) */
 
 :root {
   --text: #2f2f2f;

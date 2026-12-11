@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import styles from "../../styles/components/layout/navbar.module.css";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/Logo.webp";
 import { useAuth } from "../../context/AuthContext";
 import { logout } from "../../services/authService";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
@@ -55,9 +55,9 @@ export default function Navbar() {
         >
             <div className={styles.navSection}>
                 <div className={styles.links}>
-                    <a href="/">Home</a>
-                    <a href="/products">Products</a>
-                    <a href="/about">About Us</a>
+                    <Link to="/">Home</Link>
+                    <Link to="/products">Products</Link>
+                    <Link to="/about">About Us</Link>
                 </div>
             </div>
 
@@ -67,19 +67,19 @@ export default function Navbar() {
 
             <div className={styles.navSection}>
                 <div className={styles.links}>
-                    <a href="/contact">Contact</a>
+                    <Link to="/contact">Contact</Link>
 
                     {user ? (
                         <>
-                            <a href="/profile">Profile</a>
+                            <Link to="/profile">Profile</Link>
                             <a onClick={handleLogout}>
                                 Logout
                             </a>
                         </>
                     ) : (
                         <>
-                            <a href="/login">Login</a>
-                            <a href="/register">Register</a>
+                            <Link to="/login">Login</Link>
+                            <Link to="/register">Register</Link>
                         </>
                     )}
                 </div>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="No image available">
+  <rect width="400" height="300" fill="#eef2ea"/>
+  <g transform="translate(200 150)" fill="none" stroke="#abbe99" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 50 V-5"/>
+    <path d="M0 5 C-35 5 -50 -20 -50 -45 C-25 -45 0 -30 0 5 Z" fill="#cfdbc4"/>
+    <path d="M0 -5 C30 -5 45 -30 45 -55 C20 -55 0 -40 0 -5 Z" fill="#cfdbc4"/>
+    <path d="M-40 50 H40"/>
+  </g>
+</svg>

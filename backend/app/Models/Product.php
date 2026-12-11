@@ -4,9 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Category;
+use App\Models\Concerns\HasResponsiveImage;
 
 class Product extends Model
 {
+    use HasResponsiveImage;
+
     protected $fillable = [
         'name',
         'slug',
@@ -19,20 +22,11 @@ class Product extends Model
         'category_id'
     ];
 
-    protected $appends = ['image_url'];
+    protected $appends = ['image_url', 'image_variants'];
 
     // Each product belongs to one category
     public function category()
     {
         return $this->belongsTo(Category::class);
-    }
-
-    public function getImageUrlAttribute()
-    {
-        if (!$this->image) {
-            return null;
-        }
-
-        return url('storage/' . $this->image);
     }
 }

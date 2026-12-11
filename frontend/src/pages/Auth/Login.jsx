@@ -1,12 +1,13 @@
 import styles from "../../styles/pages/Auth/login.module.css";
 import { useState } from "react";
 import { login } from "../../services/authService";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
 export default function Login() {
     const { fetchUser } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
     const [error, setError] = useState(null);
     const [formData, setFormData] = useState({
         email: "",
@@ -27,9 +28,9 @@ export default function Login() {
             const user = await fetchUser();
 
             if (!user?.email_verified_at) {
-                navigate("/verify-email");
+                navigate("/verify-email", { replace: true });
             } else {
-                navigate("/profile");
+                navigate(location.state?.from || "/profile", { replace: true });
             }
         } catch (error) {
             if (error.response?.status === 401 || error.response?.status === 422) {

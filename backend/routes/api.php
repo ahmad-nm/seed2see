@@ -31,7 +31,7 @@ Route::get(
     {
         $request->fulfill();
 
-        return redirect(env('FRONTEND_URL') . '/profile?verified=1');
+        return redirect(rtrim(config('app.frontend_url'), '/') . '/profile?verified=1');
     }
 )->middleware([
     'signed',

@@ -10,6 +10,7 @@
     background-repeat: no-repeat;
     position: relative;
     min-height: 600px;
+    background-color: #4a6340; /* shown until (or instead of) the background image */
 }
 
 .heroOverlay {

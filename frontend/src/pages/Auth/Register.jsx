@@ -31,9 +31,7 @@ export default function Register() {
 
             await fetchUser();
 
-            console.log("Registration successful. Redirecting to verify email page...");
-
-            navigate("/verify-email");
+            navigate("/verify-email", { replace: true });
 
         } catch (error) {
 
